@@ -1,0 +1,10 @@
+# Auto detect text files and perform LF normalization
+* text=auto eol=lf
+
+# Diff drivers
+*.md diff=markdown
+*.sh diff=bash
+*.py diff=python
+
+# Binary files
+*.tgz binary

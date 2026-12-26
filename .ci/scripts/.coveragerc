@@ -1,0 +1,14 @@
+# coverage.py reads this file, not the [coverage:*] sections of pytest.ini.
+# pytest-cov finds it only when run from .ci/scripts (as CI does); the
+# coverage floor is in pytest.ini addopts so it applies from any directory.
+[run]
+omit =
+    test_*.py
+    */__pycache__/*
+    */venv/*
+    */virtualenv/*
+
+[report]
+precision = 2
+show_missing = True
+skip_covered = False
