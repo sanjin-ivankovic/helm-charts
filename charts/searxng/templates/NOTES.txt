@@ -1,0 +1,16 @@
+1. Get the application URL by running these commands:
+  kubectl --namespace {{ .Release.Namespace }} port-forward svc/{{ include "searxng.fullname" . }} {{ .Values.service.port }}:{{ .Values.service.port }}
+  Visit http://127.0.0.1:{{ .Values.service.port }}
+
+2. Check the deployment status:
+  kubectl --namespace {{ .Release.Namespace }} get deployment {{ include "searxng.fullname" . }}
+
+3. View logs:
+  kubectl --namespace {{ .Release.Namespace }} logs -l app.kubernetes.io/name={{ include "searxng.name" . }},app.kubernetes.io/instance={{ .Release.Name }}
+
+{{- if .Values.persistence.enabled }}
+4. Check persistent volume claim:
+  kubectl --namespace {{ .Release.Namespace }} get pvc {{ include "searxng.pvcName" . }}
+{{- end }}
+
+Note: IngressRoute and Secrets are managed separately via Kustomize for better flexibility.

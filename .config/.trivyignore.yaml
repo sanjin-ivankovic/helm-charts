@@ -1,0 +1,22 @@
+---
+# Trivy ignore rules for the helm-charts repo. This is the YAML
+# ignorefile format — trivy ONLY parses it as YAML when the filename ends in
+# .yaml/.yml (a plain `.trivyignore` is read as a flat ID list), so keep the
+# .yaml suffix. Passed to scan:charts via
+# --ignorefile.
+#
+# Each entry is auditable: a check ID, an optional `paths` scope (matched against
+# the rendered <chart>.yaml the job scans — doublestar globs), and a statement.
+# Keep entries scoped to a path wherever the acceptance is chart-specific so the
+# check stays enforced everywhere else.
+
+misconfigurations:
+  # readOnlyRootFilesystem: the chart standard (.ci/chart-standard.yaml)
+  # excepts the same two charts; every other chart sets it true.
+  - id: AVD-KSV-0014
+    paths:
+      - "**/obsidian.yaml"
+      - "obsidian.yaml"
+      - "**/stirling-pdf.yaml"
+      - "stirling-pdf.yaml"
+    statement: "obsidian and stirling-pdf write to their root filesystem; accepted in .ci/chart-standard.yaml."
